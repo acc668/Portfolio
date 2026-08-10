@@ -3133,3 +3133,125 @@
     transform: translateY(0); 
   }
 }
+/* ============================================
+   GAME EMBED — add to end of styles.css
+   ============================================ */
+
+.game-embed-section
+{
+  margin-top: 1.5rem;
+}
+
+.game-embed-frame-box
+{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  background: var(--void);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.game-embed-frame-box.tall
+{
+  aspect-ratio: 16 / 10;
+}
+
+.game-embed-frame-box iframe
+{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.game-embed-overlay
+{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: radial-gradient(ellipse at center, var(--panel), var(--void));
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.game-embed-overlay:hover
+{
+  background: radial-gradient(ellipse at center, var(--surface), var(--void));
+}
+
+.game-embed-overlay-icon
+{
+  font-size: 2.2rem;
+  color: var(--crystal-blue);
+  filter: drop-shadow(0 0 10px var(--glow-blue));
+}
+
+.game-embed-overlay-label
+{
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--aether);
+}
+
+.game-embed-overlay-note
+{
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  max-width: 320px;
+}
+
+.game-embed-loading
+{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--void);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.game-embed-links
+{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  align-items: center;
+}
+
+.game-embed-links a
+{
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.game-embed-links a:hover
+{
+  color: var(--crystal-blue);
+  border-color: var(--crystal-blue);
+}
+}
