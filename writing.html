@@ -75,7 +75,7 @@
 
       <div class="writing-grid reveal-stagger">
 
-        <div class="writing-card" data-category="rp collab">
+        <div class="writing-card" id="writing-sparring" data-category="rp collab">
           <div class="writing-card-header" onclick="toggleCard(this)">
             <div class="writing-card-header-left">
               <div class="writing-card-meta">
@@ -236,7 +236,7 @@
         </div>
 
         <!-- THE WALLFLOWER -->
-        <div class="writing-card" data-category="poetry fiction">
+        <div class="writing-card" id="writing-wallflower" data-category="poetry fiction">
           <div class="writing-card-header" onclick="toggleCard(this)">
             <div class="writing-card-header-left">
               <div class="writing-card-meta">
@@ -5852,6 +5852,23 @@
   {
     header.closest('.writing-card').classList.toggle('open');
   }
+
+  // Auto-open + scroll to a card when linked via #writing-id from another page
+  window.addEventListener('DOMContentLoaded', function ()
+  {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    const target = document.querySelector(hash);
+    if (!target || !target.classList.contains('writing-card')) return;
+
+    target.classList.add('open');
+
+    setTimeout(function ()
+    {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
+  });
 
   function toggleCharCard(header) 
   {
