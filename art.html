@@ -68,7 +68,7 @@
     <div class="art-grid reveal-stagger" id="art-grid">
 
       <!-- Alura — Novel Character -->
-      <div class="art-card" data-category="character" onclick="openLightbox(this)">
+      <div class="art-card" id="art-alura" data-category="character" onclick="openLightbox(this)">
         <div class="art-card-image">
           <img src="images/art/alura.png" alt="Alura character design" style="object-fit: contain; background: #ffffff;">
           <div class="art-card-overlay"></div>
@@ -124,7 +124,7 @@
       </div>
 
       <!-- Demon Slayer OC — Commission for Mom -->
-      <div class="art-card" data-category="character" onclick="openLightbox(this)">
+      <div class="art-card" id="art-demonslayer" data-category="character" onclick="openLightbox(this)">
         <div class="art-card-image">
           <img src="images/art/coding-character.png" alt="Demon Slayer style character commission" style="object-fit: contain; background: #ffffff;">
           <div class="art-card-overlay"></div>
@@ -213,6 +213,22 @@
         card.style.display = (filter === 'all' || (card.dataset.category || '').includes(filter)) ? '' : 'none';
       });
     });
+  });
+
+  // Auto-open lightbox for a card when linked via #art-id from another page
+  window.addEventListener('DOMContentLoaded', function ()
+  {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    const target = document.querySelector(hash);
+    if (!target || !target.classList.contains('art-card')) return;
+
+    setTimeout(function ()
+    {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      openLightbox(target);
+    }, 150);
   });
 
   function openLightbox(card) 
