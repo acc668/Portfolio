@@ -68,7 +68,7 @@
     <div class="gamedesign-grid reveal-stagger">
 
       <!-- ECHOES OF THE ARCANE VAULT -->
-      <div class="gd-card expandable" data-category="ttrpg narrative" style="grid-column: 1 / -1;">
+      <div class="gd-card expandable" id="game-echoes" data-category="ttrpg narrative" style="grid-column: 1 / -1;">
         <div class="gd-card-header" onclick="this.closest('.gd-card').classList.toggle('open')">
           <div style="flex:1; position:relative; z-index:1;">
             <div class="gd-card-top" style="margin-bottom:0.75rem;">
@@ -147,7 +147,7 @@
       </div><!-- /Echoes -->
 
       <!-- BOIDS (IMG421-Assignment3) -->
-      <div class="gd-card expandable" data-category="digital system" style="grid-column: 1 / -1;">
+      <div class="gd-card expandable" id="game-boids" data-category="digital system" style="grid-column: 1 / -1;">
         <div class="gd-card-header" onclick="this.closest('.gd-card').classList.toggle('open')">
           <div style="flex:1; position:relative; z-index:1;">
             <div class="gd-card-top" style="margin-bottom:0.75rem;">
@@ -186,7 +186,7 @@
       </div><!-- /Boids -->
       
       <!-- APPLE PICKER (IMG421-Assignment2) -->
-      <div class="gd-card expandable" data-category="digital system" style="grid-column: 1 / -1;">
+      <div class="gd-card expandable" id="game-applepicker" data-category="digital system" style="grid-column: 1 / -1;">
         <div class="gd-card-header" onclick="this.closest('.gd-card').classList.toggle('open')">
           <div style="flex:1; position:relative; z-index:1;">
             <div class="gd-card-top" style="margin-bottom:0.75rem;">
@@ -225,7 +225,7 @@
       </div><!-- /Apple Picker -->
       
       <!-- SKIES OF EMBER (DorianOklahoma/IMG-421-Final) -->
-      <div class="gd-card expandable" data-category="digital narrative" style="grid-column: 1 / -1;">
+      <div class="gd-card expandable" id="game-skiesofember" data-category="digital narrative" style="grid-column: 1 / -1;">
         <div class="gd-card-header" onclick="this.closest('.gd-card').classList.toggle('open')">
           <div style="flex:1; position:relative; z-index:1;">
             <div class="gd-card-top" style="margin-bottom:0.75rem;">
@@ -265,7 +265,7 @@
       </div><!-- /Skies of Ember -->
       
       <!-- SPACE SCHMUP (IMG-421-Assignment-6) -->
-      <div class="gd-card expandable" data-category="digital system" style="grid-column: 1 / -1;">
+      <div class="gd-card expandable" id="game-spaceschmup" data-category="digital system" style="grid-column: 1 / -1;">
         <div class="gd-card-header" onclick="this.closest('.gd-card').classList.toggle('open')">
           <div style="flex:1; position:relative; z-index:1;">
             <div class="gd-card-top" style="margin-bottom:0.75rem;">
@@ -304,7 +304,7 @@
       </div><!-- /Space Schmup -->
       
       <!-- LEGENDS ARENA (IMG499FinalProject) -->
-      <div class="gd-card expandable" data-category="digital system" style="grid-column: 1 / -1;">
+      <div class="gd-card expandable" id="game-legendsarena" data-category="digital system" style="grid-column: 1 / -1;">
         <div class="gd-card-header" onclick="this.closest('.gd-card').classList.toggle('open')">
           <div style="flex:1; position:relative; z-index:1;">
             <div class="gd-card-top" style="margin-bottom:0.75rem;">
@@ -1091,24 +1091,45 @@
     },
     
     { 
-      title: 'Game Design Project', 
-      page: 'gamedesign.html', 
-      section: 'Game Design · Digital', 
-      snippet: 'Digital game or design project — narrative design, prototyping, Unity.' 
-    },
-    
-    { 
       title: 'Echoes of the Arcane Vault', 
-      page: 'gamedesign.html', 
+      page: 'gamedesign.html#game-echoes', 
       section: 'Game Design · TTRPG Campaign', 
       snippet: 'A four-act D\&D campaign about magic vs. non-magic balance, rival factions, ancient mysteries, and a world-altering final decision.' 
     },
-    
+
     { 
-      title: 'TTRPG System', 
-      page: 'gamedesign.html', 
-      section: 'Game Design · TTRPG', 
-      snippet: 'Homebrew tabletop system or campaign setting — rules, world-building, playtested.' 
+      title: 'Boids', 
+      page: 'gamedesign.html#game-boids', 
+      section: 'Game Design · Digital', 
+      snippet: 'Unity flocking simulation using Craig Reynolds\' Boids algorithm — neon cyberpunk city, obstacle avoidance, glowing trails. Play it in-browser.' 
+    },
+
+    { 
+      title: 'Apple Picker — Modified Prototype', 
+      page: 'gamedesign.html#game-applepicker', 
+      section: 'Game Design · Digital', 
+      snippet: 'Reworked classic prototype with five tuned difficulty modes, guided tutorial, and win conditions. Play it in-browser.' 
+    },
+
+    { 
+      title: 'Skies of Ember', 
+      page: 'gamedesign.html#game-skiesofember', 
+      section: 'Game Design · Digital', 
+      snippet: '2D side-scrolling action RPG — Ember navigates the Skyheart Vault with swappable weapons and elemental abilities. Team project. Play it in-browser.' 
+    },
+
+    { 
+      title: 'Space Schmup', 
+      page: 'gamedesign.html#game-spaceschmup', 
+      section: 'Game Design · Digital', 
+      snippet: 'Top-down arcade shoot-em-up built in Unity. Play it in-browser.' 
+    },
+
+    { 
+      title: 'Legends Arena — Sports TTRPG', 
+      page: 'gamedesign.html#game-legendsarena', 
+      section: 'Game Design · Digital', 
+      snippet: 'Browser-based sports TTRPG hybrid — turn-based volleyball driven by character stats, with a live play-by-play log. Play it in-browser.' 
     },
     
     { 
@@ -1172,6 +1193,26 @@
 
   document.getElementById('search-input').addEventListener('input', e => runSearch(e.target.value.trim()));
 </script>
+
+<script>
+  // Auto-open + scroll to a card when linked via #game-id from another page
+  window.addEventListener('DOMContentLoaded', function ()
+  {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    const target = document.querySelector(hash);
+    if (!target || !target.classList.contains('gd-card')) return;
+
+    target.classList.add('open');
+
+    setTimeout(function ()
+    {
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
+  });
+</script>
+
 <script>
   function launchGame(id, src)
   {
