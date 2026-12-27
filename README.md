@@ -6,29 +6,34 @@ A personal portfolio site for Alexandra Curry, showcasing writing, character art
 
 ---
 
-## Pages
+## Files
 
 | File | Description |
 |---|---|
-| `index.html` | Home page — intro, about section, and navigation hub |
-| `writing.html` | Writing samples, character profiles, and a live RP feed |
+| `index.html` | Home page — intro, selected work, about section, and contact links |
+| `writing.html` | Writing samples and character profiles |
 | `art.html` | Character art and illustration gallery with lightbox viewer |
-| `coding.html` | Coding projects and technical work |
-| `gamedesign.html` | TTRPG campaigns and game design portfolio |
+| `gamedesign.html` | TTRPG campaigns and digital games, playable in the browser |
+| `coding.html` | Coding projects and technical work (no projects listed yet) |
 | `styles.css` | Shared stylesheet for the entire site |
+| `search.js` | Shared search entries and search code, loaded by every page |
 
 ---
 
 ## Features
 
-- **Site-wide search** — every page includes a search bar that indexes content across all pages
-- **Tabbed content** — writing and art pages organize content into filterable tabs/categories
+- **Site-wide search** — every page includes a search bar that covers content across all pages, powered by one shared file (`search.js`)
+- **Tabs and filters** — the Writing page is split into tabs, and the Writing, Art, and Game Design pages can be filtered by category
+- **Playable games** — games on the Game Design page launch inside the page, with links to open them in a new tab or view the source
 - **Lightbox image viewer** — click any art piece to view it enlarged
-- **Live RP Feed** — a real-time feed of messages from a Discord roleplay channel, displayed on the Writing page
+- **Direct links to pieces** — a link such as `gamedesign.html#game-boids` opens that specific card
 - **Scroll-reveal animations** — content fades/slides in as you scroll
 - **Responsive design** — adapts to mobile and desktop layouts
+<!-- - **Live RP Feed** — a real-time feed of messages from a Discord roleplay channel, displayed on the Writing page -->
 
 ---
+
+<!-- LIVE RP FEED (disabled)
 
 ## Live RP Feed Setup
 
@@ -36,12 +41,37 @@ The "Live RP Feed" tab on `writing.html` connects to a small Discord bot + Socke
 
 **This requires the bot server to be running and publicly accessible.** The bot code is maintained separately (not included in this repo).
 
-1. Deploy the bot server (e.g., to [Railway](https://railway.app)) so it runs 24/7
-2. Update the Socket.io connection URL in `writing.html`:
+1. Uncomment the blocks marked `LIVE RP FEED (disabled)` in `writing.html` and `styles.css`, the Live RP Feed tab button in `writing.html`, and the "Live RP Feed" entry in `search.js`
+2. Deploy the bot server (e.g., to [Railway](https://railway.app)) so it runs 24/7
+3. Update the Socket.io connection URL in `writing.html` (currently `http://localhost:3000`):
    ```js
    const socket = io('https://your-bot-url.com'); // must be HTTPS
    ```
-3. If the bot server isn't reachable, the feed will simply show "⬤ Offline" — the rest of the site is unaffected
+4. If the bot server isn't reachable, the feed will stay on "⬤ Connecting..." (or show "⬤ Disconnected" if the connection drops) — the rest of the site is unaffected
+
+---
+-->
+
+## Updating Search
+
+All search entries live in the `searchIndex` array in `search.js`. Add an entry once and it appears on every page:
+
+```js
+{
+  title: 'My New Project',
+  page: 'gamedesign.html#game-mynewproject',
+  section: 'Game Design · Digital',
+  snippet: 'Short description that shows in the results.'
+},
+```
+
+The part after `#` is the `id` of the card to open. Leave it off to link to the top of the page.
+
+Any new page needs the search box markup from an existing page, plus this line before `</body>`:
+
+```html
+<script src="search.js"></script>
+```
 
 ---
 
@@ -57,8 +87,20 @@ images/
 
 To add new art:
 1. Drop the image file into `images/art/`
-2. In `art.html`, replace a placeholder `.art-card` (or add a new one) with an `<img>` tag pointing to the new file
-3. Add an entry to the `searchIndex` array in **every** HTML page so the piece is searchable site-wide
+2. In `art.html`, copy an existing `.art-card`, then update its `id`, category, image path, alt text, title, and description
+3. Add an entry to `search.js` so the piece is searchable site-wide
+
+---
+
+## Placeholder Content
+
+Unfinished template cards are commented out rather than deleted. To use one:
+1. Search the HTML files for `PLACEHOLDER`
+2. Remove the `<!-- PLACEHOLDER` line and its matching `-->`
+3. Replace the template text with real content
+4. Add an entry to `search.js`
+
+Some filter buttons are commented out because nothing uses them yet: the filter bar in `coding.html`, and the Concept / Environment and Visual Design buttons in `art.html`. Uncomment them when there is content to filter.
 
 ---
 
@@ -101,4 +143,4 @@ No build tools required — this is a static site.
 ## Notes
 
 - All internal links use relative paths (e.g., `writing.html`, `images/art/alura.png`) so the site works correctly under a custom domain
-- The search index is duplicated across each HTML file — when adding new content, remember to update the `searchIndex` array everywhere relevant
+- Keep `search.js` and `styles.css` in the same folder as the HTML files, since every page loads both
