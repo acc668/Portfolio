@@ -3061,6 +3061,7 @@
   padding-left: 1.25rem;
 }
 
+/* LIVE RP FEED (disabled)
 .live-feed-header 
 {
   display: flex;
@@ -3133,6 +3134,7 @@
     transform: translateY(0); 
   }
 }
+*/
 /* ============================================
    GAME EMBED — add to end of styles.css
    ============================================ */
